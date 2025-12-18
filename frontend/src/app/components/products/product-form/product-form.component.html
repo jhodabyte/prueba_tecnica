@@ -1,0 +1,65 @@
+<div class="modal-overlay" (click)="handleClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>{{ product ? 'Editar Producto' : 'Nuevo Producto' }}</h2>
+      <button (click)="handleClose()" class="close-btn">&times;</button>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="handleSubmit($event)" (submit)="$event.preventDefault()">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          formControlName="nombre"
+          class="form-control"
+          [class.error]="productForm.get('nombre')?.invalid && productForm.get('nombre')?.touched"
+        />
+        <div *ngIf="productForm.get('nombre')?.invalid && productForm.get('nombre')?.touched" class="error-message">
+          El nombre es requerido
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          class="form-control"
+          rows="4"
+          [class.error]="productForm.get('descripcion')?.invalid && productForm.get('descripcion')?.touched"
+        ></textarea>
+        <div *ngIf="productForm.get('descripcion')?.invalid && productForm.get('descripcion')?.touched" class="error-message">
+          La descripción es requerida
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="precio">Precio</label>
+        <input
+          type="text"
+          id="precio"
+          [value]="precioDisplayValue"
+          (input)="handlePrecioInput($event)"
+          class="form-control"
+          [class.error]="productForm.get('precio')?.invalid && productForm.get('precio')?.touched"
+        />
+        <div *ngIf="productForm.get('precio')?.invalid && productForm.get('precio')?.touched" class="error-message">
+          El precio debe ser mayor o igual a 0
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message global-error">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions">
+        <button type="button" (click)="handleClose()" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" [disabled]="productForm.invalid || loading" class="btn btn-primary">
+          {{ loading ? 'Guardando...' : (product ? 'Actualizar' : 'Crear') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+

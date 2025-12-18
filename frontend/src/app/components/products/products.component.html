@@ -1,0 +1,51 @@
+<div class="products-container">
+  <div class="header">
+    <h1>Productos</h1>
+    <div class="header-actions">
+      <button (click)="handleCreate()" class="btn btn-primary">Nuevo Producto</button>
+      <button (click)="handleLogout()" class="btn btn-secondary">Cerrar Sesión</button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    Cargando productos...
+  </div>
+
+  <div *ngIf="!loading && products.length === 0" class="empty-state">
+    <p>No hay productos. Crea tu primer producto.</p>
+  </div>
+
+  <table *ngIf="!loading && products.length > 0" class="products-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Fecha Creación</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.id }}</td>
+        <td>{{ product.nombre }}</td>
+        <td>{{ product.descripcion }}</td>
+        <td>${{ product.precio | number:'1.2-2' }}</td>
+        <td>{{ product.createdAt | date:'short' }}</td>
+        <td>
+          <button (click)="handleEdit(product)" class="btn btn-edit">Editar</button>
+          <button (click)="handleDelete(product.id)" class="btn btn-delete">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <app-product-form
+    *ngIf="showForm"
+    [product]="editingProduct"
+    (close)="handleFormClose()"
+    (submit)="handleFormSubmit($event)"
+  ></app-product-form>
+</div>
+
